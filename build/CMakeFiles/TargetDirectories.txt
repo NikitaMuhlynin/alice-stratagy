@@ -1,3 +1,0 @@
-/home/nikita/repos/alice-strategy/build/CMakeFiles/task.dir
-/home/nikita/repos/alice-strategy/build/CMakeFiles/edit_cache.dir
-/home/nikita/repos/alice-strategy/build/CMakeFiles/rebuild_cache.dir

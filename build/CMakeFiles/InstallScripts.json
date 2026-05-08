@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/nikita/repos/alice-strategy/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
