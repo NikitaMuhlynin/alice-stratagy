@@ -82,10 +82,10 @@ Dungeon DungeonParser::parseFile(const std::string& fileName) const {
             sourceLine
         );
 
-        std::unordered_map<std::string, int> resources;
+        std::unordered_map<std::string, ResourceState> resources;
 
         for (const std::string& resourceName : baseResources.names()) {
-            resources[resourceName] = 0;
+            resources[resourceName] = ResourceState{0, false};
         }
 
         if (!shortStartRoomLine) {
@@ -108,13 +108,13 @@ Dungeon DungeonParser::parseFile(const std::string& fileName) const {
                     throw InputError(sourceLine);
                 }
 
-                resources[resourceNames[resourceIndex]] = amount;
+                resources[resourceNames[resourceIndex]] = ResourceState{amount, false};
             }
         }
 
         if (roomId == 0) {
             for (const std::string& resourceName : baseResources.names()) {
-                if (resources[resourceName] != 0) {
+                if (resources[resourceName].amount != 0) {
                     throw InputError(sourceLine);
                 }
             }

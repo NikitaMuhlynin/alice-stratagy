@@ -1,6 +1,6 @@
-#include "Room.h"
+#include "DungeonSimulation/Room.h"
 
-#include "ResourceCatalog.h"
+#include "DungeonSimulation/ResourceCatalog.h"
 
 #include <algorithm>
 #include <utility>
@@ -12,7 +12,7 @@ Room::Room()
 Room::Room(
     int id,
     std::vector<int> neighbours,
-    std::unordered_map<std::string, int> resources,
+    std::unordered_map<std::string, ResourceState> resources,
     std::string sourceLine
 )
     : id_(id),
@@ -41,17 +41,23 @@ const std::string& Room::sourceLine() const {
 }
 
 int Room::amountOf(const std::string& resourceName) const {
-    auto it = resources_.find(resourceName);
+    const auto it = resources_.find(resourceName);
 
     if (it == resources_.end()) {
         return 0;
     }
 
-    return it->second;
+    return it->second.amount;
 }
 
 bool Room::isCollected(const std::string& resourceName) const {
-    return collectedResources_.find(resourceName) != collectedResources_.end();
+    const auto it = resources_.find(resourceName);
+
+    if (it == resources_.end()) {
+        return false;
+    }
+
+    return it->second.collected;
 }
 
 bool Room::hasAvailableResource(const std::string& resourceName) const {
@@ -67,14 +73,20 @@ int Room::collectCost() const {
 }
 
 int Room::collect(const std::string& resourceName) {
-    if (!hasAvailableResource(resourceName)) {
+    auto it = resources_.find(resourceName);
+
+    if (it == resources_.end()) {
         return 0;
     }
 
-    collectedResources_.insert(resourceName);
+    if (it->second.amount == 0 || it->second.collected) {
+        return 0;
+    }
+
+    it->second.collected = true;
     ++collectCount_;
 
-    return amountOf(resourceName);
+    return it->second.amount;
 }
 
 std::optional<std::string> Room::bestResource(
@@ -88,7 +100,7 @@ std::optional<std::string> Room::bestResource(
             continue;
         }
 
-        int currentValue = catalog.valueOf(resourceName);
+        const int currentValue = catalog.valueOf(resourceName);
 
         if (currentValue > bestValue) {
             bestValue = currentValue;

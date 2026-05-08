@@ -3,10 +3,14 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 class ResourceCatalog;
+
+struct ResourceState {
+    int amount = 0;
+    bool collected = false;
+};
 
 class Room {
 public:
@@ -15,7 +19,7 @@ public:
     Room(
         int id,
         std::vector<int> neighbours,
-        std::unordered_map<std::string, int> resources,
+        std::unordered_map<std::string, ResourceState> resources,
         std::string sourceLine
     );
 
@@ -42,8 +46,7 @@ private:
 
     std::vector<int> neighbours_;
 
-    std::unordered_map<std::string, int> resources_;
-    std::unordered_set<std::string> collectedResources_;
+    std::unordered_map<std::string, ResourceState> resources_;
 
     int collectCount_;
 
